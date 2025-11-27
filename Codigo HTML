@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClickMed+</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #6552ff;
+        }
+
+        /* Agrupador para formulario + respaldo */
+        .agrupador {
+            display: flex;
+            gap: 40px;
+        }
+
+        /* FORMULARIO ALINEADO CON EL TÍTULO */
+        form {
+            width: 420px;          /* coincide con el ancho del título */
+            margin-left: 40px;     /* misma alineación */
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* RECUADROS */
+        select, input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 2px solid #dbdbdb;
+            border-radius: 6px;
+            color: #6552ff;
+            font-size: 16px;
+            background: white;
+            box-sizing: border-box;
+            transition: 0.3s ease;
+        }
+
+        input::placeholder {
+            color: #6552ff;
+        }
+
+        option {
+            color: #6552ff;
+            background: white;
+        }
+
+        /* CAMBIOS AL PASAR EL MOUSE (HOVER) */
+        select:hover,
+        input:hover {
+            background: #a897ff;   /* morado suave */
+            color: white;          /* texto blanco */
+            border-color: #a897ff;
+        }
+
+        input:hover::placeholder {
+            color: white;
+        }
+
+        /* BOTÓN GUARDAR */
+        button {
+            height: 48px;
+            border: none;
+            border-radius: 6px;
+            background: #6552ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #4f40cc;
+        }
+
+        /* RESPALDO (MÁS ANCHO) */
+        #respaldo {
+            padding: 15px;
+            border: 2px solid #dbdbdb;
+            border-radius: 8px;
+            width: 420px;
+            display: none;
+        }
+
+        /* MENSAJE DE ERROR MÁS DELGADO */
+        #error {
+            color: rgb(105, 0, 0);
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Título alineado */
+        h2 {
+            margin-left: 40px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <h2>Registro de Atención Médica</h2>
+
+    <div class="agrupador">
+
+        <!-- FORMULARIO -->
+        <form id="formulario">
+
+            <!-- ESPECIALIDAD CON OPCIONES -->
+            <select id="especialidad">
+                <option value="">Especialidad</option>
+                <option>Odontología</option>
+                <option>Cardiología</option>
+                <option>Psicología</option>
+                <option>Oftalmología</option>
+                <option>Dermatología</option>
+                <option>Medicina General</option>
+                <option>Kinesiología</option>
+                <option>Psiquiatría</option>
+                <option>Nutrición</option>
+            </select>
+
+            <!-- REGIÓN -->
+            <select id="region">
+                <option value="">Región o comuna</option>
+                <option>Arica y Parinacota</option>
+                <option>Tarapacá</option>
+                <option>Antofagasta</option>
+                <option>Atacama</option>
+                <option>Coquimbo</option>
+                <option>Valparaíso</option>
+                <option>Metropolitana de Santiago</option>
+                <option>Libertador B. O'Higgins</option>
+                <option>Maule</option>
+                <option>Ñuble</option>
+                <option>Biobío</option>
+                <option>La Araucanía</option>
+                <option>Los Ríos</option>
+                <option>Los Lagos</option>
+                <option>Aysén</option>
+                <option>Magallanes y la Antártica Chilena</option>
+            </select>
+
+            <!-- CENTRO MÉDICO -->
+            <input type="text" id="centro" placeholder="Centro médico de atención">
+
+            <!-- FECHA -->
+            <input type="date" id="fecha">
+
+            <!-- HORA -->
+            <input type="time" id="hora">
+
+            <!-- PROFESIONAL -->
+            <input type="text" id="profesional" placeholder="Profesional">
+
+            <!-- BOTÓN GUARDAR -->
+            <button type="button" onclick="guardarDatos()">Guardar</button>
+
+            <div id="error"></div>
+        </form>
+
+        <!-- RESPALDO A LA DERECHA -->
+        <div id="respaldo"></div>
+
+    </div>
+
+    <script>
+        function guardarDatos() {
+            const especialidad = document.getElementById("especialidad").value;
+            const region = document.getElementById("region").value;
+            const centro = document.getElementById("centro").value;
+            const fecha = document.getElementById("fecha").value;
+            const hora = document.getElementById("hora").value;
+            const profesional = document.getElementById("profesional").value;
+
+            const errorDiv = document.getElementById("error");
+            const respaldoDiv = document.getElementById("respaldo");
+
+            // VALIDAR CAMPOS VACÍOS
+            if (!especialidad || !region || !centro || !fecha || !hora || !profesional) {
+                errorDiv.textContent = "Debe completar todos los campos antes de guardar.";
+                respaldoDiv.style.display = "none";
+                return;
+            }
+
+            // LIMPIAR ERROR
+            errorDiv.textContent = "";
+
+            // TEXTO DEL RESPALDO
+            const resumen = `
+                <h3>LA HORA HA SIDO AGENDADA CON ÉXITO</h3>
+                <p><strong>Especialidad:</strong> ${especialidad}</p>
+                <p><strong>Región o comuna:</strong> ${region}</p>
+                <p><strong>Centro médico:</strong> ${centro}</p>
+                <p><strong>Fecha:</strong> ${fecha}</p>
+                <p><strong>Hora:</strong> ${hora}</p>
+                <p><strong>Profesional:</strong> ${profesional}</p>
+            `;
+
+            respaldoDiv.innerHTML = resumen;
+            respaldoDiv.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
